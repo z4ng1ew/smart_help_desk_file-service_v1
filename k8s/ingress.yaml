@@ -1,0 +1,19 @@
+# k8s/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: file-service-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"  # Для загрузки файлов
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /api/v1/files
+            pathType: Prefix
+            backend:
+              service:
+                name: file-service
+                port:
+                  number: 8000
